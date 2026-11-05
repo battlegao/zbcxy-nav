@@ -16,7 +16,8 @@ const LS = {
 };
 const HOME_PER_CAT = 12;                // 首页每个分类预览的站点数（桌面）
 const MOBILE_PER_CAT = 4;               // 移动端（≤900px）每个分类展示数，方便快速滑到页脚
-const HOME_CAT_LIMIT = 6;               // 首屏精选：默认展示的分类数，其余折叠
+const HOME_CAT_LIMIT = 6;               // 桌面首屏精选：默认展示的分类数，其余折叠
+const MOBILE_CAT_LIMIT = 5;             // 移动端首屏展示前 5 类（到「办公效率」），其余折叠
 
 /* 移动端判定：≤900px 侧栏变顶部胶囊时启用 */
 const isCompactCat = () => {
@@ -278,12 +279,12 @@ function render() {
     // 首页分组预览：首屏只展示前 6 个分类，其余折叠，可一键展开
     const activeCats = CATEGORIES.filter(c => list.some(s => s.cat === c.id));
     const perCat = isCompactCat() ? MOBILE_PER_CAT : HOME_PER_CAT;
-    // 移动端不折叠：全部分类直接展示（每类 4 个），一滑到底看页脚宣传区
-    const limited = !isCompactCat() && !state.catsExpanded && activeCats.length > HOME_CAT_LIMIT;
+    const catLimit = isCompactCat() ? MOBILE_CAT_LIMIT : HOME_CAT_LIMIT;
+    const limited = !state.catsExpanded && activeCats.length > catLimit;
     box.classList.toggle('is-limited', limited);
     box.innerHTML = activeCats.map((c, idx) => {
       const items = list.filter(s => s.cat === c.id);
-      const extra = limited && idx >= HOME_CAT_LIMIT ? ' sec-extra' : '';
+      const extra = limited && idx >= catLimit ? ' sec-extra' : '';
       const show = items.slice(0, perCat);
       return `
       <section class="section${extra}" id="sec-${c.id}">
@@ -297,7 +298,7 @@ function render() {
         <div class="grid">${show.map(cardHTML).join('')}</div>
       </section>`;
     }).join('') + (limited ? `
-      <div class="more-cats-wrap"><button class="btn btn-ghost" id="moreCats">展开其余 ${activeCats.length - HOME_CAT_LIMIT} 个分类 ↓</button></div>` : '');
+      <div class="more-cats-wrap"><button class="btn btn-ghost" id="moreCats">展开其余 ${activeCats.length - catLimit} 个分类 ↓</button></div>` : '');
   }
   setupCards(viewChanged);
   syncChrome();
