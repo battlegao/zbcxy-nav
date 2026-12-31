@@ -73,3 +73,9 @@ S('Progress Knight 2','放置类人生模拟游戏',         'https://game.ittoo
 S('Retro Card',       '复古风格卡片生成',           'https://retro.iwhy.dev/',               'mp', ['复古', '趣味'], 3, 0);
 S('Mechtool',         '在线机械设计工具',           'https://www.mechtool.cn/',              'mp', ['机械', '工程'], 4, 0);
 S('熊熊字幕',         'B站油管字幕下载转换',        'https://www.pdsub.com/',                'mp', ['字幕', '下载'], 4, 0);
+
+/* ---------- 2026-11~12 公众号新增 ---------- */
+S('VideoFK',          '短视频解析下载，支持 100+ 平台与 4K 画质', 'https://www.videofk.com/zh-cn/',  'mp', ['短视频', '下载'], 5, 1);
+S('3Dicons',          '开源 3D 图标库，CC0 免费商用',            'https://3dicons.co/',              'mp', ['3D 图标', '素材'], 4, 1);
+S('在线听书',         '百家讲坛/相声戏曲/有声小说免费听',        'http://www.ychy.org/',             'mp', ['听书', '有声书'], 3, 0);
+S('SaltyLeo 书架',    '百万免费电子书在线阅读',                  'https://book.tstrs.me/',           'mp', ['电子书', '阅读'], 4, 0);
